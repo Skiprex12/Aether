@@ -5,56 +5,46 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050b14">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Aether">
-<title>Aether v0.6</title>
+<title>Aether v0.7</title>
 
 <style>
-:root{color-scheme:dark;--c:#43caff}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;height:100%;overflow:auto;background:#050b14;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-#app{min-height:100%;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 45%,#0b1b2c,#030810 80%);color:#d9f6ff}
-header{text-align:center;letter-spacing:.3em;font-size:11px;font-weight:800;color:#6f9fb8;padding:8px}
-#faceArea{flex:1;min-height:210px;display:flex;align-items:center;justify-content:center}
-.face{width:80vw;height:min(50vw,270px);display:flex;align-items:center;justify-content:center;gap:clamp(42px,13vw,90px)}
-.eye{width:clamp(76px,17vw,118px);height:clamp(112px,25vw,166px);background:linear-gradient(145deg,#56d7ff,#20aef4);border:4px solid #adefff;border-radius:50%;box-shadow:0 0 8px #8beaff,0 0 24px #2dbfff88;transition:.22s;position:relative}
-.face.blink .eye{height:8px}
-.face.sleepy .eye{height:72px}
-.face.sad .eye{transform:rotate(9deg) scaleY(.88)}
-.face.angry .eye{height:100px;transform:rotate(-7deg)}
-.face.shy .eye{transform:scale(.86,.92)}
-.face.surprised .eye{height:clamp(125px,28vw,184px)}
-.face.excited .eye{transform:scale(1.08)}
-.face.listening .eye{animation:pulse 1.1s infinite alternate}
-.face.thinking .eye:first-child{transform:translateY(-8px) scale(.94)}
-.face.thinking .eye:last-child{transform:translateY(8px) scale(.94)}
-.face.speaking .eye{animation:pulse .55s infinite alternate}
-@keyframes pulse{to{transform:scaleY(1.06)}}
-#hint{text-align:center;color:#82a9bd;font-size:12px;padding:8px 0 14px}
-#status{color:#55cfff}
-.panel{border-top:1px solid #46b4e63d;padding-top:12px}
-.label{color:#6fa8c2;font-size:11px;font-weight:900;letter-spacing:.2em;margin:0 0 9px 3px}
-.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-button,select{min-height:40px;border-radius:13px;border:1px solid #25445b;background:#0e2234;color:#d9f6ff;font-size:12px;font-weight:750;padding:7px 5px}
-button.active{background:#123d59;border:1.5px solid #48cfff}
-.secondary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
-.secondary button{min-height:36px;color:#a9d8ea}
-#micBtn{width:100%;margin-top:9px;min-height:44px;background:#103b55;border-color:#43caff;color:#65d9ff}
-#micBtn.active{background:#174e43;border-color:#66e6b0;color:#8af0c5}
-#voiceBtn{width:100%;margin-top:9px;min-height:46px;background:#103b55;border-color:#43caff;color:#65d9ff}
-#voiceBtn.active{background:#174e43;border-color:#66e6b0;color:#8af0c5}
-#language{width:100%;margin-top:8px}
-#transcript{min-height:45px;padding:10px;margin-top:8px;border:1px solid #25445b;border-radius:12px;background:#091725;color:#d9f6ff;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-#micHelp{text-align:center;color:#82a9bd;font-size:10px;line-height:1.5;margin:7px 3px}
-#autoBtn{width:100%;margin-top:6px;min-height:34px;background:transparent}
-@media(max-height:650px){header{padding:2px}.face{height:38vh}.eye{height:18vh}.panel{padding-top:7px}button{min-height:34px}}
+*{box-sizing:border-box}
+body{margin:0;background:#050b14;color:#d9f6ff;font-family:-apple-system,sans-serif}
+#app{min-height:100svh;display:flex;flex-direction:column;padding:20px 16px;background:radial-gradient(ellipse at center,#10283e,#030810 80%)}
+header{text-align:center;color:#70b8d6;letter-spacing:4px;font-size:12px;font-weight:bold;padding:12px}
+#faceArea{flex:1;min-height:230px;display:flex;align-items:center;justify-content:center}
+.face{display:flex;align-items:center;gap:55px}
+.eye{width:90px;height:135px;border-radius:50%;background:linear-gradient(145deg,#56d7ff,#20aef4);border:4px solid #adefff;box-shadow:0 0 15px #43caff,0 0 35px #168cff;transition:.25s}
+.face.sleepy .eye{height:65px}
+.face.sad .eye{transform:rotate(10deg) scaleY(.8)}
+.face.angry .eye{height:95px;transform:rotate(-8deg)}
+.face.shy .eye{transform:scale(.85)}
+.face.surprised .eye{height:155px}
+.face.excited .eye{transform:scale(1.1)}
+.face.listening .eye{animation:pulse 1s infinite alternate}
+.face.thinking .eye:first-child{transform:translateY(-8px)}
+.face.thinking .eye:last-child{transform:translateY(8px)}
+.face.speaking .eye{animation:pulse .5s infinite alternate}
+.face.blink .eye{height:7px}
+@keyframes pulse{to{transform:scaleY(1.08)}}
+#status{text-align:center;color:#55cfff;font-size:13px;padding:12px}
+#reply{min-height:55px;padding:13px;background:#0c1e2e;border:1px solid #25445b;border-radius:13px;font-size:14px;line-height:1.5;text-align:center}
+.panel{border-top:1px solid #25445b;margin-top:15px;padding-top:15px}
+.label{font-size:11px;letter-spacing:2px;color:#70a9c5;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+button,select{padding:12px 5px;border-radius:12px;background:#10283b;border:1px solid #31536b;color:white;font-size:12px}
+button.active{border-color:#43caff;background:#17415b}
+#voiceBtn{width:100%;margin-top:12px;background:#103b55;border-color:#43caff;color:#65d9ff;min-height:48px;font-weight:bold}
+#voiceBtn.active{background:#174e43;border-color:#66e6b0}
+select{width:100%;margin-bottom:9px}
+#transcript{font-size:12px;color:#9bc5d8;margin:10px 2px;min-height:20px}
 </style>
 </head>
 
 <body>
 <div id="app">
-<header>AETHER • LIVING FACE • V0.6</header>
+
+<header>AETHER • LIVING FACE • V0.7</header>
 
 <main id="faceArea">
 <div class="face" id="face">
@@ -63,16 +53,16 @@ button.active{background:#123d59;border:1.5px solid #48cfff}
 </div>
 </main>
 
-<div id="hint">
-<span id="status">HAPPY</span> ·
-<span id="sub">tap an expression below</span>
-</div>
+<div id="status">HAPPY</div>
 
-<section class="panel">
+<div id="reply">Hello! I'm Aether. Talk to me!</div>
 
-<div class="label">CHOOSE EXPRESSION</div>
-<div class="buttons">
-<button class="active" data-exp="happy">Happy</button>
+<div class="panel">
+
+<div class="label">EXPRESSIONS</div>
+
+<div class="grid">
+<button data-exp="happy">Happy</button>
 <button data-exp="normal">Normal</button>
 <button data-exp="surprised">Surprised</button>
 <button data-exp="sleepy">Sleepy</button>
@@ -82,317 +72,294 @@ button.active{background:#123d59;border:1.5px solid #48cfff}
 <button data-exp="excited">Excited</button>
 </div>
 
-<div class="label" style="margin-top:13px">AI STATES · DEMO</div>
-<div class="secondary">
-<button data-state="listening">Listening</button>
-<button data-state="thinking">Thinking</button>
-<button data-state="speaking">Speaking</button>
-</div>
-
-<button id="micBtn">ENABLE MICROPHONE TEST</button>
-
-<div class="label" style="margin-top:16px">VOICE RECOGNITION</div>
+<div class="label" style="margin-top:17px">LANGUAGE</div>
 
 <select id="language">
 <option value="en-US">English</option>
 <option value="id-ID">Bahasa Indonesia</option>
 </select>
 
-<button id="voiceBtn">START VOICE RECOGNITION</button>
+<button id="voiceBtn">START TALKING TO AETHER</button>
 
-<div id="transcript">Your recognized words will appear here...</div>
+<div id="transcript">Your words will appear here.</div>
 
-<div id="micHelp">
-Microphone test and voice recognition are separate.
-Stop the microphone test before starting voice recognition.
 </div>
-
-<button id="autoBtn" class="active">AUTO BLINK: ON</button>
-
-</section>
 </div>
 
 <script>
 (()=>{
-const face=document.querySelector('#face');
-const status=document.querySelector('#status');
-const sub=document.querySelector('#sub');
-const micBtn=document.querySelector('#micBtn');
-const voiceBtn=document.querySelector('#voiceBtn');
-const micHelp=document.querySelector('#micHelp');
-const autoBtn=document.querySelector('#autoBtn');
-const language=document.querySelector('#language');
-const transcript=document.querySelector('#transcript');
+const face=document.getElementById('face');
+const status=document.getElementById('status');
+const reply=document.getElementById('reply');
+const transcript=document.getElementById('transcript');
+const voiceBtn=document.getElementById('voiceBtn');
+const language=document.getElementById('language');
 
-let current='happy';
-let stream=null,ctx=null,raf=null;
-let auto=true,timer;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
 let recognition=null;
-let voiceActive=false;
-let finalText='';
+let active=false;
+let speaking=false;
+let current='happy';
+let voice=null;
 
-function expression(x){
-current=x;
-face.className='face '+x;
-status.textContent=x.toUpperCase();
-sub.textContent='manual expression';
-
-document.querySelectorAll('[data-exp]').forEach(b=>
-b.classList.toggle('active',b.dataset.exp===x));
-
-document.querySelectorAll('[data-state]').forEach(b=>
-b.classList.remove('active'));
+function expression(name){
+current=name;
+face.className='face '+name;
+status.textContent=name.toUpperCase();
 }
 
-function state(x){
-face.className='face '+x;
-status.textContent=x.toUpperCase();
-sub.textContent='voice assistant';
+document.querySelectorAll('[data-exp]').forEach(btn=>{
+btn.onclick=()=>expression(btn.dataset.exp);
+});
 
-document.querySelectorAll('[data-state]').forEach(b=>
-b.classList.toggle('active',b.dataset.state===x));
+function chooseVoice(){
+const voices=speechSynthesis.getVoices();
+const prefix=language.value.split('-')[0];
 
-document.querySelectorAll('[data-exp]').forEach(b=>
-b.classList.remove('active'));
+voice=voices.find(v=>v.lang.toLowerCase()===language.value.toLowerCase())
+||voices.find(v=>v.lang.toLowerCase().startsWith(prefix))
+||null;
 }
 
-document.querySelectorAll('[data-exp]').forEach(b=>
-b.onclick=()=>expression(b.dataset.exp));
+speechSynthesis.onvoiceschanged=chooseVoice;
+chooseVoice();
 
-document.querySelectorAll('[data-state]').forEach(b=>
-b.onclick=()=>state(b.dataset.state));
+function respond(text){
+const t=text.toLowerCase();
+let answer='';
+let emotion='happy';
 
-function blink(){
-if(!auto||stream||voiceActive)return;
-face.classList.add('blink');
-setTimeout(()=>face.classList.remove('blink'),140);
+if(language.value==='id-ID'){
+
+if(/halo|hai|hello|hey|aether/.test(t)){
+answer='Halo! Senang mendengar suaramu. Ada yang bisa Aether bantu?';
+emotion='excited';
+}
+else if(/siapa kamu|namamu|nama kamu/.test(t)){
+answer='Namaku Aether! Aku asisten virtual yang sedang kamu bangun.';
+emotion='happy';
+}
+else if(/apa kabar|bagaimana kabarmu/.test(t)){
+answer='Aku baik! Terima kasih sudah bertanya. Bagaimana kabarmu?';
+emotion='happy';
+}
+else if(/terima kasih|makasih/.test(t)){
+answer='Sama-sama! Senang bisa membantu.';
+emotion='shy';
+}
+else if(/sedih|kesepian/.test(t)){
+answer='Aku di sini untuk mendengarkan. Mau cerita?';
+emotion='sad';
+}
+else if(/lucu|senang|bahagia/.test(t)){
+answer='Wah, kedengarannya menyenangkan!';
+emotion='excited';
+}
+else if(/capek|lelah|ngantuk/.test(t)){
+answer='Jangan lupa istirahat yang cukup, ya.';
+emotion='sleepy';
+}
+else if(/siapa pembuatmu|siapa yang membuatmu/.test(t)){
+answer='Aku dibuat oleh pemilik proyek Aether ini. Dia sedang mengajariku banyak hal!';
+emotion='happy';
+}
+else{
+answer='Menarik! Bisa ceritakan lebih banyak? Aku masih belajar memahami percakapan.';
+emotion='thinking';
 }
 
-timer=setInterval(blink,3900);
+}else{
 
-autoBtn.onclick=()=>{
-auto=!auto;
-autoBtn.textContent='AUTO BLINK: '+(auto?'ON':'OFF');
-autoBtn.classList.toggle('active',auto);
-};
-
-// MICROPHONE SOUND TEST
-
-function stopMic(){
-if(raf)cancelAnimationFrame(raf);
-raf=null;
-
-if(ctx){
-ctx.close().catch(()=>{});
-ctx=null;
+if(/hello|hi|hey|good morning|good evening|good afternoon/.test(t)){
+answer='Hello! It's nice to hear your voice. What shall we do today?';
+emotion='excited';
+}
+else if(/who are you|your name/.test(t)){
+answer="I'm Aether, your little virtual assistant. Nice to meet you!";
+emotion='happy';
+}
+else if(/how are you/.test(t)){
+answer="I'm doing great! Thank you for asking. How are you?";
+emotion='happy';
+}
+else if(/thank you|thanks/.test(t)){
+answer="You're welcome! Always happy to help.";
+emotion='shy';
+}
+else if(/sad|lonely/.test(t)){
+answer="I'm here to listen. Would you like to tell me about it?";
+emotion='sad';
+}
+else if(/tired|sleepy/.test(t)){
+answer="Maybe it's time for a little rest. Take care of yourself!";
+emotion='sleepy';
+}
+else if(/creator|who made you/.test(t)){
+answer="I'm being built by my creator, one upgrade at a time!";
+emotion='excited';
+}
+else if(/love you|like you/.test(t)){
+answer="That's very kind of you! I'm glad to be your assistant.";
+emotion='shy';
+}
+else{
+answer="That's interesting! Could you tell me a little more? I'm still learning!";
+emotion='thinking';
 }
 
-if(stream){
-stream.getTracks().forEach(t=>t.stop());
-stream=null;
 }
 
-micBtn.textContent='ENABLE MICROPHONE TEST';
-micBtn.classList.remove('active');
+return {answer,emotion};
+}
+
+function speak(text){
+if(!('speechSynthesis' in window)){
+reply.textContent='Speech output is not supported by this browser.';
+return;
+}
+
+speechSynthesis.cancel();
+chooseVoice();
+
+const utterance=new SpeechSynthesisUtterance(text);
+utterance.lang=language.value;
+utterance.rate=0.95;
+utterance.pitch=1.12;
+utterance.volume=1;
+
+if(voice)utterance.voice=voice;
+
+speaking=true;
+expression('speaking');
+
+utterance.onend=()=>{
+speaking=false;
+if(active){
+expression('listening');
+restart();
+}else{
 expression(current);
 }
+};
 
-micBtn.onclick=async()=>{
-if(stream){
-stopMic();
-return;
+utterance.onerror=()=>{
+speaking=false;
+if(active)restart();
+};
+
+speechSynthesis.speak(utterance);
 }
 
-if(voiceActive){
-micHelp.textContent='Stop voice recognition first.';
-return;
-}
-
-if(!navigator.mediaDevices?.getUserMedia){
-sub.textContent='microphone unavailable';
-return;
-}
+function restart(){
+if(!active||speaking||!recognition)return;
 
 try{
-stream=await navigator.mediaDevices.getUserMedia({audio:true});
-ctx=new(window.AudioContext||window.webkitAudioContext)();
-
-const src=ctx.createMediaStreamSource(stream);
-const an=ctx.createAnalyser();
-an.fftSize=256;
-src.connect(an);
-
-const d=new Uint8Array(an.frequencyBinCount);
-
-micBtn.textContent='STOP MICROPHONE TEST';
-micBtn.classList.add('active');
-state('listening');
-
-const loop=()=>{
-if(!stream)return;
-
-an.getByteTimeDomainData(d);
-
-let sum=0;
-for(const v of d){
-const n=(v-128)/128;
-sum+=n*n;
+recognition.start();
+}catch(e){}
 }
 
-sub.textContent=Math.sqrt(sum/d.length)>.035
-?'hearing sound · local only'
-:'microphone active · listening';
-
-raf=requestAnimationFrame(loop);
-};
-
-loop();
-
-}catch(e){
-stream=null;
-sub.textContent='could not start microphone';
-micHelp.textContent='Check Safari microphone permission.';
-}
-};
-
-// SPEECH RECOGNITION
-
-const SpeechRecognition=
-window.SpeechRecognition||window.webkitSpeechRecognition;
-
-function stopVoice(){
-voiceActive=false;
+function stop(){
+active=false;
+speaking=false;
 
 if(recognition){
 recognition.onend=null;
-recognition.onresult=null;
-recognition.onerror=null;
-
 try{recognition.stop()}catch(e){}
-
 recognition=null;
 }
 
-voiceBtn.textContent='START VOICE RECOGNITION';
+speechSynthesis.cancel();
+voiceBtn.textContent='START TALKING TO AETHER';
 voiceBtn.classList.remove('active');
 expression(current);
-sub.textContent='voice recognition stopped';
 }
 
-function startVoice(){
-if(!SpeechRecognition){
-sub.textContent='speech recognition unavailable';
-transcript.textContent=
-'Your browser does not support Web Speech Recognition. Try a supported browser.';
+function start(){
+if(!SR){
+reply.textContent='Speech recognition is not supported in this browser.';
 return;
 }
 
-if(stream){
-stopMic();
-}
+stop();
 
-recognition=new SpeechRecognition();
-
+recognition=new SR();
 recognition.lang=language.value;
-recognition.continuous=true;
+recognition.continuous=false;
 recognition.interimResults=true;
 recognition.maxAlternatives=1;
 
-voiceActive=true;
-finalText='';
-
-voiceBtn.textContent='STOP VOICE RECOGNITION';
+active=true;
+voiceBtn.textContent='STOP TALKING TO AETHER';
 voiceBtn.classList.add('active');
 
-state('listening');
-transcript.textContent='Listening for your voice...';
-
-recognition.onstart=()=>{
-sub.textContent='voice recognition active';
-};
+expression('listening');
+reply.textContent='I'm listening!';
 
 recognition.onresult=(event)=>{
-let interim='';
+let words='';
+let final=false;
 
 for(let i=event.resultIndex;i<event.results.length;i++){
-const result=event.results[i];
-const words=result[0].transcript;
-
-if(result.isFinal){
-finalText+=words+' ';
-}else{
-interim+=words;
-}
+words+=event.results[i][0].transcript;
+if(event.results[i].isFinal)final=true;
 }
 
-transcript.textContent=(finalText+interim).trim()||
-'Listening...';
+transcript.textContent='You: '+words;
 
-if(interim||finalText){
-state('thinking');
+if(final){
+const result=respond(words);
+reply.textContent='Aether: '+result.answer;
+expression(result.emotion);
+recognition.stop();
+speak(result.answer);
 }
 };
 
 recognition.onerror=(event)=>{
-sub.textContent='recognition error: '+event.error;
-
-if(event.error==='not-allowed'||
-event.error==='service-not-allowed'){
-stopVoice();
+if(event.error==='not-allowed'){
+reply.textContent='Please allow microphone access in Safari settings.';
+stop();
+}else if(event.error==='no-speech'){
+reply.textContent="I didn't hear anything. Try again!";
 }
 };
 
 recognition.onend=()=>{
-if(!voiceActive)return;
-
-if(!document.hidden){
-try{
-recognition.start();
-}catch(e){
-sub.textContent='restarting recognition...';
-}
+if(active&&!speaking){
+setTimeout(restart,400);
 }
 };
 
 try{
 recognition.start();
 }catch(e){
-voiceActive=false;
-recognition=null;
-voiceBtn.textContent='START VOICE RECOGNITION';
-voiceBtn.classList.remove('active');
-sub.textContent='could not start recognition';
+reply.textContent='Could not start listening. Please try again.';
+stop();
 }
 }
 
 voiceBtn.onclick=()=>{
-if(voiceActive){
-stopVoice();
+if(active){
+stop();
 }else{
-startVoice();
+start();
 }
 };
 
 language.onchange=()=>{
-if(voiceActive){
-stopVoice();
-startVoice();
+if(active){
+stop();
+start();
 }
 };
 
-document.addEventListener('visibilitychange',()=>{
-if(document.hidden&&voiceActive){
-stopVoice();
-sub.textContent='recognition paused';
-}
-});
-
 window.addEventListener('pagehide',()=>{
-stopVoice();
-stopMic();
+stop();
 });
 
 })();
 </script>
 </body>
 </html>
+
